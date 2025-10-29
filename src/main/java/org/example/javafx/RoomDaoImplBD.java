@@ -134,4 +134,14 @@ public class RoomDaoImplBD implements RoomDao {
             System.out.println("Ошибка при создании таблицы: " + e.getMessage());
         }
     }
+
+    @Override
+    public void update(MyRoom room, String[] params) {
+        throw new UnsupportedOperationException("Update not implemented for rooms");
+    }
+
+    @Override
+    public void delete(MyRoom room) {
+        throw new UnsupportedOperationException("Delete not implemented for rooms");
+    }
 }

@@ -1,12 +1,15 @@
 package org.example.javafx;
 
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 import java.io.File;
@@ -25,10 +28,12 @@ public class RoomController implements Initializable {
     @FXML private Button addRoomButton;
     @FXML private Button showAllRoomsButton;
     @FXML private Button loadPhotoButton;
+    @FXML private Button logoutButton;
 
     private byte[] currentPhoto;
     private AppRoom appRoom;
     private Stage primaryStage;
+    private AppRegAuth appRegAuth;
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
@@ -41,6 +46,32 @@ public class RoomController implements Initializable {
 
         setupEventHandlers();
         setupPhotoPreview();
+        logoutButton.setOnAction(e -> handleLogout());
+    }
+
+    private void handleLogout() {
+        try {
+            FXMLLoader fxmlLoader = new FXMLLoader(RoomApplication.class.getResource("auth-view.fxml"));
+            Parent root = fxmlLoader.load();
+
+            AuthController authController = fxmlLoader.getController();
+            authController.setPrimaryStage(primaryStage);
+            authController.setAppRegAuth(appRegAuth);
+
+            Scene authScene = new Scene(root, 400, 400);
+            primaryStage.setScene(authScene);
+            primaryStage.setTitle("Авторизация");
+
+        } catch (IOException e) {
+            showAlert("Ошибка", "Не удалось перейти к авторизации: " + e.getMessage(), Alert.AlertType.ERROR);
+        }
+    }
+    public void setPrimaryStage(Stage primaryStage) {
+        this.primaryStage = primaryStage;
+    }
+
+    public void setAppRegAuth(AppRegAuth appRegAuth) {
+        this.appRegAuth = appRegAuth;
     }
 
     private void setupEventHandlers() {
